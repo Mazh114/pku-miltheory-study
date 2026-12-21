@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>军事理论 · 思考题与知识点</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      chtml: { displayAlign: 'left', displayIndent: '0' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <div class="column-tag">军事理论</div>
+      <h1>军事理论 思考题与知识点</h1>
+      <p class="subtitle">北大 周三 7-8 节 · 2026 秋 · 14 讲课堂实录 · 每道思考题配原视频截图</p>
+      <div class="progress-box">
+        <div class="progress-label">
+          <span>总进度</span>
+          <span id="overall-text">0 / 0</span>
+        </div>
+        <div class="bar"><i id="overall-bar" style="width:0%"></i></div>
+        <p class="tip">列表里只显示题目；点击卡片展开「原视频截图 + 参考答案要点」；「打卡」保存在浏览器本地（localStorage）。每讲顶部可展开「本讲知识点摘录」。</p>
+      </div>
+    </div>
+  </header>
+  <main id="app" class="wrap"></main>
+  <footer class="site-foot">
+    <div class="wrap">军事理论（课堂实录）详细摘录笔记 · 截图来自原视频（每分钟一张）· 题目答案已对照视频 PPT 核对</div>
+  </footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
