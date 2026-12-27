@@ -9,7 +9,9 @@
 
 ## 使用
 
-下载或克隆本仓库后，直接用浏览器打开 `index.html` 即可（需联网加载 marked / MathJax CDN）。
+在线访问（GitHub Pages）：**https://mazh114.github.io/pku-miltheory-study/**（手机、电脑浏览器均可直接打开）。
+
+也可下载或克隆本仓库后，直接用浏览器打开 `index.html`（需联网加载 marked / MathJax CDN）。
 
 顶部有两个视图可切换：
 
