@@ -337,7 +337,6 @@ body {
 
 @media (max-width: 620px) {
   .card-head { flex-wrap: wrap; }
-  .card-head .ctime { display: none; }
   .gprog { width: 96px; }
 }
 
