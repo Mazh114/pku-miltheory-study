@@ -1,4 +1,4 @@
-/* app.js — 军事理论思考题（题目 + 回放原文答案 + 原视频截图 + 打卡） */
+/* app.js — 军事理论题目（题目类型 + 老师课堂原话 + 回放原文答案 + 原视频截图 + 打卡） */
 (function () {
   "use strict";
 
@@ -53,8 +53,31 @@
     return '<div class="answer"><div class="alabel">答案</div>' + ps + "</div>";
   }
 
+  function qmetaHtml(sec) {
+    if (!sec.qtype && !sec.qtypeFull && (!sec.teacherQuotes || !sec.teacherQuotes.length) && !sec.teacherNote) {
+      return "";
+    }
+    var h = '<div class="qmeta">';
+    if (sec.qtypeFull || sec.qtype) {
+      h += '<div class="qmrow"><span class="qmlabel">题目类型</span><span class="qmtext">' +
+        esc(sec.qtypeFull || sec.qtype) + "</span></div>";
+    }
+    h += '<div class="tqblock"><div class="tqhead">老师怎么说</div>';
+    if (sec.teacherQuotes && sec.teacherQuotes.length) {
+      h += sec.teacherQuotes.map(function (q) {
+        return '<div class="tq"><span class="tqtime">' + esc(q.t) + '</span><span class="tqtext">「' +
+          esc(q.text) + "」</span>" +
+          (q.ctx ? '<span class="tqctx">' + esc(q.ctx) + "</span>" : "") + "</div>";
+      }).join("");
+    }
+    if (sec.teacherNote) {
+      h += '<div class="tnote"><span class="tnote-tag">备注（非原话）</span>' + esc(sec.teacherNote) + "</div>";
+    }
+    return h + "</div></div>";
+  }
+
   function bodyHtml(sec) {
-    return answerHtml(sec) + shotsHtml(sec);
+    return qmetaHtml(sec) + answerHtml(sec) + shotsHtml(sec);
   }
 
   function render() {
@@ -77,6 +100,7 @@
           '<div class="card-head" role="button" tabindex="0" data-toggle="card">' +
           '<span class="arrow">▶</span>' +
           '<span class="cno">' + esc(sec.no) + "</span>" +
+          (sec.qtype ? '<span class="qtype qt-' + esc(sec.qtypeKind || "think") + '">' + esc(sec.qtype) + "</span>" : "") +
           '<span class="ctitle">' + esc(sec.title) + "</span>" +
           '<span class="ctime">' + esc(sec.timeShort || "") + "</span>" +
           checkBtnHtml(sec.id) +

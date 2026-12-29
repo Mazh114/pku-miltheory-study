@@ -176,6 +176,21 @@ body {
   border-radius: 999px;
   white-space: nowrap;
 }
+.card-head .qtype {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.qt-think { color: #1d5c8f; background: #f2f8fc; border-color: #c9dcec; }
+.qt-review { color: #8a5a00; background: #fdf8ee; border-color: #ecd9b0; }
+.qt-column { color: #2e6b3e; background: #f2f9f4; border-color: #cfe3d4; }
+.qt-typed { color: #5b4b8a; background: #f6f4fb; border-color: #ded6ee; }
+.qt-qa { color: #5c5653; background: #f5f3f1; border-color: #ddd8d5; }
+
 .card-head .ctitle { flex: 1 1 auto; font-weight: 600; font-size: 15.5px; }
 .card-head .ctime {
   flex: none;
@@ -211,6 +226,60 @@ body {
   border-top: 1px dashed var(--line);
 }
 .card.open .card-body { display: block; }
+
+.qmeta {
+  margin: 12px 0 12px;
+  padding: 11px 14px;
+  background: #f8f9fb;
+  border: 1px solid #e3e8ef;
+  border-left: 3px solid #3a6ea5;
+  border-radius: 8px;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.qmrow { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.qmlabel {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2c5d8a;
+  background: #eaf2fa;
+  padding: 0 7px;
+  border-radius: 4px;
+}
+.qmtext { flex: 1 1 280px; color: var(--ink); }
+.tqblock { margin-top: 8px; }
+.tqhead { font-size: 12.5px; font-weight: 700; color: #2c5d8a; letter-spacing: 1px; margin-bottom: 4px; }
+.tq { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0; }
+.tqtime {
+  flex: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #2c5d8a;
+  background: #eaf2fa;
+  border-radius: 4px;
+  padding: 0 6px;
+  font-weight: 600;
+}
+.tqtext { color: #1f2d3d; }
+.tqctx { font-size: 12px; color: #7b8794; }
+.tnote {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed #dde4ec;
+  font-size: 12.8px;
+  color: #6f7885;
+  line-height: 1.65;
+}
+.tnote-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  color: #7d8792;
+  background: #edf0f4;
+  border-radius: 4px;
+  padding: 0 5px;
+  margin-right: 6px;
+}
 
 .meta { color: var(--ink-soft); font-size: 13.5px; margin: 10px 0 2px; }
 
@@ -355,7 +424,8 @@ body {
 }
 
 @media (max-width: 620px) {
-  .card-head { flex-wrap: wrap; }
+  .card-head { flex-wrap: wrap; gap: 8px; }
+  .card-head .ctitle { flex: 1 1 180px; min-width: 0; }
   .gprog { width: 96px; }
 }
 
