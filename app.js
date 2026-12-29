@@ -1,4 +1,4 @@
-/* app.js — 军事理论思考题（纯题目 + 原视频截图答案 + 打卡） */
+/* app.js — 军事理论思考题（题目 + 回放原文答案 + 原视频截图 + 打卡） */
 (function () {
   "use strict";
 
@@ -45,8 +45,16 @@
     return '<div class="shots">' + items + "</div>";
   }
 
+  function answerHtml(sec) {
+    if (!sec.answer || !sec.answer.length) return "";
+    var ps = sec.answer.map(function (line) {
+      return "<p>" + esc(line) + "</p>";
+    }).join("");
+    return '<div class="answer"><div class="alabel">答案</div>' + ps + "</div>";
+  }
+
   function bodyHtml(sec) {
-    return shotsHtml(sec);
+    return answerHtml(sec) + shotsHtml(sec);
   }
 
   function render() {
